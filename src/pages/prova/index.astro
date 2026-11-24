@@ -23,6 +23,13 @@ const versioni = [
     alt: 'Il tamburello colorato con le matite, con uno sfondo di righe ondulate',
   },
 ];
+// Gli esempi della sezione "Non sai come colorarlo?", larghi 800 px.
+const esempi = [
+  { file: 'altalena', altezza: 1035, alt: "L'altalena colorata da Gemini con uno sfondo a cerchietti" },
+  { file: 'carretto', altezza: 1035, alt: 'Il carretto colorato da Gemini con un paesaggio di campagna' },
+  { file: 'trenino', altezza: 1035, alt: 'Il trenino colorato da Gemini con uno sfondo sfumato a matita' },
+  { file: 'aquilone', altezza: 1035, alt: "L'aquilone colorato da Gemini su sfondo bianco" },
+];
 const immagine = (file: string, w: number) => url(`/immagini/prova/tamburello-${file}-${w}.webp`);
 ---
 
@@ -89,7 +96,91 @@ const immagine = (file: string, w: number) => url(`/immagini/prova/tamburello-${
         del foglio.
       </p>
     </section>
+
+    <section class="idee" aria-labelledby="idee">
+      <div class="breve testo-idee">
+        <h2 id="idee">Non sai come colorarlo?</h2>
+        <p>
+          Se davanti al disegno non sai da dove cominciare, puoi farti dare un'idea da
+          un'intelligenza artificiale, per esempio Gemini, che si usa gratis dal telefono o dal
+          computer.
+        </p>
+        <ol>
+          <li>
+            Fotografa dall'alto la pagina del disegno, alla luce del giorno. Basta la pagina di
+            destra: quella con i tuoi ricordi tienila per te.
+          </li>
+          <li>Apri Gemini e allega la fotografia.</li>
+          <li>Scrivi la richiesta. Puoi copiare questa:</li>
+        </ol>
+        <div class="richiesta">
+          <p id="richiesta">
+            Colora questo disegno come se usassi le matite colorate, senza cambiare le linee. Poi
+            suggeriscimi qualche idea per decorare lo sfondo con righe, puntini o piccoli disegni.
+          </p>
+          <button type="button" class="pulsante copia" data-copia="richiesta" hidden>Copia</button>
+          <p class="esito" role="status" aria-live="polite"></p>
+        </div>
+        <p>
+          Al posto delle matite puoi chiedere i pennarelli o tutti e due. Se un colore non ti piace,
+          chiedi un'altra versione.
+        </p>
+        <p>
+          Quello che ti mostra è solo uno spunto. Poi prendi le tue matite e colora come preferisci:
+          non ci sono colori sbagliati.
+        </p>
+      </div>
+      <figure class="esempi">
+        <ul>
+          {
+            esempi.map((e) => (
+              <li>
+                <img
+                  src={url(`/immagini/prova/gemini-${e.file}.webp`)}
+                  alt={e.alt}
+                  width="800"
+                  height={e.altezza}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
+            ))
+          }
+        </ul>
+        <figcaption>Quattro idee diverse per lo sfondo, chieste a Gemini</figcaption>
+      </figure>
+    </section>
   </div>
+
+  <script>
+    // Pulsante Copia: senza script resta nascosto e il testo si seleziona a mano.
+    document.querySelectorAll<HTMLButtonElement>('[data-copia]').forEach((pulsante) => {
+      const testo = document.getElementById(pulsante.dataset.copia!)!;
+      const esito = pulsante.parentElement!.querySelector('.esito')!;
+      pulsante.hidden = false;
+      // seleziona il testo e lo copia con il metodo più vecchio, che funziona quasi ovunque
+      const copiaSelezionando = () => {
+        const selezione = window.getSelection()!;
+        const intervallo = document.createRange();
+        intervallo.selectNodeContents(testo);
+        selezione.removeAllRanges();
+        selezione.addRange(intervallo);
+        return document.execCommand('copy');
+      };
+      pulsante.addEventListener('click', async () => {
+        let copiato = false;
+        try {
+          await navigator.clipboard.writeText(testo.textContent!.replace(/\s+/g, ' ').trim());
+          copiato = true;
+        } catch {
+          copiato = copiaSelezionando();
+        }
+        esito.textContent = copiato
+          ? 'Richiesta copiata. Ora incollala in Gemini.'
+          : 'Copia non riuscita: il testo è selezionato, copialo a mano.';
+      });
+    });
+  </script>
 </Base>
 
 <style>
@@ -131,5 +222,71 @@ const immagine = (file: string, w: number) => url(`/immagini/prova/tamburello-${
   }
   .breve h3 {
     margin-top: 2.5rem;
+  }
+
+  /* Non sai come colorarlo? Elenco e paragrafi a sinistra, che si leggono meglio */
+  .testo-idee {
+    text-align: left;
+  }
+  .testo-idee h2 {
+    text-align: center;
+  }
+  .testo-idee ol {
+    padding-left: 1.6rem;
+  }
+  .testo-idee li + li {
+    margin-top: 0.5rem;
+  }
+  .richiesta {
+    margin: 0 0 1.5rem;
+    padding: 1rem clamp(1rem, 3vw, 1.5rem);
+    background: var(--carta);
+    border: 2px solid var(--rosso);
+    border-left-width: 8px;
+    border-radius: 6px;
+  }
+  .richiesta #richiesta {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    user-select: all;
+  }
+  .richiesta .copia {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .richiesta .esito {
+    margin: 0.5rem 0 0;
+    font-weight: 700;
+  }
+  .richiesta .esito:empty {
+    display: none;
+  }
+  .esempi {
+    margin: 2.5rem 0 0;
+  }
+  .esempi ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .esempi ul {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+  }
+  .esempi img {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(43 38 33 / 0.14);
+  }
+  .esempi figcaption {
+    margin-top: 1rem;
+    font-style: italic;
   }
 </style>
