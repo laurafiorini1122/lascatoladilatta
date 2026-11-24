@@ -56,6 +56,10 @@
 - **Pubblicazione** (chiesta da Laura): il paragrafo (commit `09f73f2`) è online su https://lascatoladilatta.it/quaderni/. Controllato che le altre pagine e la sitemap rispondano normalmente.
 - **Indirizzo dell'anteprima** in `CLAUDE.md` corretto in http://localhost:4321/ (con il dominio lascatoladilatta.it il sito non sta più in `/lascatoladilatta/`).
 
+### 24 novembre 2026
+
+- **Sezione "Non sai come colorarlo?" nella pagina della prova** (testo di Laura), sotto "Per stampare bene": come farsi dare uno spunto da Gemini fotografando solo la pagina del disegno. La richiesta da copiare sta in un riquadro con il pulsante "Copia" (senza virgolette, perché il riquadro le rende inutili); i messaggi del pulsante sono proposte di Claude. Sotto, quattro esempi colorati da Gemini (altalena, carretto, trenino, aquilone), quattro per riga sul computer e due sul telefono, con la didascalia "Quattro idee diverse per lo sfondo, chieste a Gemini". Immagini convertite dagli originali .jfif di Laura in `public/immagini/prova/gemini-*.webp`, larghe 800 px. Pubblicata con il commit `046aa86`.
+
 ## Testi da rivedere (proposte di Claude)
 
 - Testi della home, della pagina I quaderni, della pagina Esempi colorati e una pagina da provare, di Contatti, delle Note legali e della pagina non trovata.
