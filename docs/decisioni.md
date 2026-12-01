@@ -66,7 +66,8 @@
 - **File**: i cinque PDF (A4, un foglio, senza dati personali nei metadati) stanno in `public/spunti/` con nomi senza numero di versione, per esempio `spunto-pista-biglie.pdf`, così il link resta lo stesso quando un disegno cambia. Le anteprime PNG sono convertite in WebP (regola del sito) in `public/immagini/spunti/`, con lo stesso nome. Per aggiornare un disegno basta sostituire il file con lo stesso nome.
 - **Collegamenti**: nelle pagine dei due volumi (sotto "Prova prima di scegliere") e in fondo alla pagina della prova, la frase "Per alcune pagine da disegnare trovi degli spunti da stampare."
 - Proposte di Claude: le anteprime stanno tutte nello stesso spazio 4:3 e il pulsante in fondo alla scheda, alla stessa altezza in tutte; per chi usa un lettore di schermo il pulsante dice anche il titolo dello spunto. Sul telefono "(1 foglio A4)" va a capo intero.
-- **Da decidere**: la descrizione per Google approvata è lunga 179 caratteri, oltre il limite di 155; Google la taglierà nei risultati.
+- **Descrizione per Google accorciata** (deciso da Laura): quella approvata era lunga 179 caratteri, oltre il limite di 155. Ora è la proposta di Claude "Disegni da stampare e completare per le pagine da disegnare dei quaderni: la pista delle biglie, la barchetta di carta, il muretto, la bicicletta." (139 caratteri).
+- **Pubblicazione** (chiesta da Laura): la pagina è online su https://lascatoladilatta.it/spunti-per-disegnare/.
 
 ## Testi da rivedere (proposte di Claude)
 
