@@ -60,6 +60,14 @@
 
 - **Sezione "Non sai come colorarlo?" nella pagina della prova** (testo di Laura), sotto "Per stampare bene": come farsi dare uno spunto da Gemini fotografando solo la pagina del disegno. La richiesta da copiare sta in un riquadro con il pulsante "Copia" (senza virgolette, perché il riquadro le rende inutili); i messaggi del pulsante sono proposte di Claude. Sotto, quattro esempi colorati da Gemini (altalena, carretto, trenino, aquilone), quattro per riga sul computer e due sul telefono, con la didascalia "Quattro idee diverse per lo sfondo, chieste a Gemini". Immagini convertite dagli originali .jfif di Laura in `public/immagini/prova/gemini-*.webp`, larghe 800 px. Pubblicata con il commit `046aa86`.
 
+### 1° dicembre 2026
+
+- **Pagina nuova "Spunti per disegnare"** (`/spunti-per-disegnare/`, testi approvati da Laura il 1° dicembre 2026): voce nel menu dopo "Prova una pagina", riquadro "Come si stampano" e cinque schede nell'ordine delle pagine del quaderno (pista delle biglie, barchetta di carta, muretto della fionda, manubrio e ruota della bicicletta), ciascuna con anteprima, volume e pagina, una frase e il pulsante "Scarica il PDF (1 foglio A4)". In fondo "Altri spunti arriveranno con i prossimi quaderni." Aggiunta alla sitemap.
+- **File**: i cinque PDF (A4, un foglio, senza dati personali nei metadati) stanno in `public/spunti/` con nomi senza numero di versione, per esempio `spunto-pista-biglie.pdf`, così il link resta lo stesso quando un disegno cambia. Le anteprime PNG sono convertite in WebP (regola del sito) in `public/immagini/spunti/`, con lo stesso nome. Per aggiornare un disegno basta sostituire il file con lo stesso nome.
+- **Collegamenti**: nelle pagine dei due volumi (sotto "Prova prima di scegliere") e in fondo alla pagina della prova, la frase "Per alcune pagine da disegnare trovi degli spunti da stampare."
+- Proposte di Claude: le anteprime stanno tutte nello stesso spazio 4:3 e il pulsante in fondo alla scheda, alla stessa altezza in tutte; per chi usa un lettore di schermo il pulsante dice anche il titolo dello spunto. Sul telefono "(1 foglio A4)" va a capo intero.
+- **Da decidere**: la descrizione per Google approvata è lunga 179 caratteri, oltre il limite di 155; Google la taglierà nei risultati.
+
 ## Testi da rivedere (proposte di Claude)
 
 - Testi della home, della pagina I quaderni, della pagina Esempi colorati e una pagina da provare, di Contatti, delle Note legali e della pagina non trovata.

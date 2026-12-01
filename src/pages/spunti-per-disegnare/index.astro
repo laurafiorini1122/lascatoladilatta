@@ -1,0 +1,204 @@
+---
+// Spunti per disegnare: fogli A4 da stampare e completare per alcune pagine
+// da disegnare dei quaderni. Testi approvati da Laura il 1° dicembre 2026.
+// I PDF stanno in public/spunti/, le anteprime in public/immagini/spunti/:
+// i nomi non hanno il numero di versione, così il link resta lo stesso
+// quando un disegno cambia.
+import Base from '../../layouts/Base.astro';
+import { url } from '../../sito';
+
+// In ordine di pagina del quaderno. Le anteprime sono larghe 800 px.
+const spunti = [
+  {
+    file: 'pista-biglie',
+    altezza: 712,
+    titolo: 'La pista delle biglie',
+    dove: 'Calzoni corti, pag. 7, La pista',
+    frase:
+      'Traccia la pista dalla linea di partenza alle buche e metti una crocetta dove stavi tu.',
+  },
+  {
+    file: 'barchetta-pieghe',
+    altezza: 1132,
+    titolo: 'La barchetta di carta',
+    dove: 'Calzoni corti e Trecce e fiocchi, pag. 27, Rifalla',
+    frase: 'Lo schema delle pieghe, passo per passo, per rifare la barchetta come allora.',
+  },
+  {
+    file: 'muretto-fionda',
+    altezza: 712,
+    titolo: 'Il muretto della fionda',
+    dove: 'Calzoni corti, pag. 39, Il bersaglio',
+    frase:
+      'Disegna sul muretto i barattoli o quello che usavate al loro posto e segna quanti punti valeva ciascuno.',
+  },
+  {
+    file: 'manubrio-bicicletta',
+    altezza: 638,
+    titolo: 'Il manubrio della bicicletta',
+    dove: "Calzoni corti e Trecce e fiocchi, pag. 59, Come l'avevi agghindata",
+    frase: 'Aggiungi alle manopole le frange colorate o quello che ci avevi messo tu.',
+  },
+  {
+    file: 'ruota-bicicletta',
+    altezza: 638,
+    titolo: 'La ruota con la molletta',
+    dove: "Calzoni corti e Trecce e fiocchi, pag. 59, Come l'avevi agghindata",
+    frase:
+      'Disegna il cartoncino fermato dalla molletta contro i raggi, per fare il rumore del motorino.',
+  },
+];
+---
+
+<Base
+  titolo="Spunti per disegnare"
+  descrizione="Disegni da stampare e completare per le pagine da disegnare dei quaderni La scatola di latta: la pista delle biglie, la barchetta di carta, il muretto della fionda, la bicicletta."
+  percorso="/spunti-per-disegnare/"
+>
+  <div class="contenitore">
+    <section class="apertura">
+      <h1>Spunti per disegnare</h1>
+      <p class="introduzione">
+        Alcune pagine dei quaderni chiedono di disegnare. Se non sai da dove cominciare, qui trovi
+        dei disegni da stampare e completare a modo tuo.
+      </p>
+    </section>
+
+    <section class="stampa" aria-labelledby="come-si-stampano">
+      <h2 id="come-si-stampano">Come si stampano</h2>
+      <p>
+        Stampa su un foglio A4 a grandezza reale: nella finestra di stampa scegli «Dimensioni
+        effettive» oppure «100%», non «Adatta alla pagina». Poi ritaglia lungo il riquadro: ha la
+        stessa misura di quello del quaderno, così puoi incollarlo sulla pagina. La barchetta invece
+        occupa tutto il foglio: è lo schema delle pieghe da seguire.
+      </p>
+    </section>
+
+    <ul class="schede">
+      {
+        spunti.map((s) => (
+          <li class="scheda">
+            <div class="anteprima">
+              <img
+                src={url(`/immagini/spunti/spunto-${s.file}.webp`)}
+                alt={`Anteprima: ${s.titolo}`}
+                width="800"
+                height={s.altezza}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h2 id={s.file}>{s.titolo}</h2>
+            <p class="dove">{s.dove}</p>
+            <p>{s.frase}</p>
+            <p class="scarica">
+              <a class="pulsante" href={url(`/spunti/spunto-${s.file}.pdf`)} download>
+                Scarica il PDF <span class="intero">(1 foglio A4)</span>
+                <span class="solo-lettori">: {s.titolo}</span>
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="chiusura">Altri spunti arriveranno con i prossimi quaderni.</p>
+  </div>
+</Base>
+
+<style>
+  .apertura,
+  .stampa,
+  .chiusura {
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+  .apertura {
+    text-align: center;
+  }
+  /* il riquadro "Come si stampano", ben visibile prima delle schede */
+  .stampa {
+    margin-top: 2.5rem;
+    padding: 1.25rem clamp(1rem, 4vw, 2rem);
+    background: var(--carta);
+    border: 2px solid var(--rosso);
+    border-left-width: 8px;
+    border-radius: 6px;
+  }
+  .stampa h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+  }
+  .stampa p {
+    margin: 0;
+  }
+  .schede {
+    list-style: none;
+    padding: 0;
+    margin: 3rem 0 0;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .scheda {
+    display: flex;
+    flex-direction: column;
+    background: var(--carta);
+    border: 1px solid #d8ccb2;
+    border-radius: 6px;
+    padding: 1.25rem;
+  }
+  /* le anteprime hanno altezze diverse: stanno tutte nello stesso spazio */
+  .anteprima {
+    background: #fff;
+    border: 1px solid #e3d9c4;
+    margin-bottom: 1.25rem;
+  }
+  .anteprima img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+  .scheda h2 {
+    margin: 0 0 0.4rem;
+    font-size: 1.4rem;
+  }
+  .dove {
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+  /* il pulsante sta in fondo alla scheda, alla stessa altezza in tutte */
+  .scarica {
+    margin: auto 0 0;
+    padding-top: 0.5rem;
+  }
+  .scarica .pulsante {
+    width: 100%;
+    text-align: center;
+    flex-wrap: wrap;
+    column-gap: 0.3em;
+    padding-inline: 1rem;
+  }
+  .intero {
+    white-space: nowrap;
+  }
+  @media (max-width: 30rem) {
+    .scheda {
+      padding: 1rem;
+    }
+  }
+  .solo-lettori {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .chiusura {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+</style>

@@ -16,6 +16,7 @@ export const MENU = [
   { href: '/', testo: 'Home' },
   { href: '/quaderni/', testo: 'I quaderni' },
   { href: '/prova/', testo: 'Prova una pagina' },
+  { href: '/spunti-per-disegnare/', testo: 'Spunti per disegnare' },
   { href: '/contatti/', testo: 'Contatti' },
 ];
 

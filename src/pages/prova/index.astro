@@ -150,6 +150,11 @@ const immagine = (file: string, w: number) => url(`/immagini/prova/tamburello-${
         <figcaption>Quattro idee diverse per lo sfondo, chieste a Gemini</figcaption>
       </figure>
     </section>
+
+    <p class="breve spunti">
+      Per alcune pagine da disegnare trovi degli{" "}
+      <a href={url('/spunti-per-disegnare/')}>spunti da stampare</a>.
+    </p>
   </div>
 
   <script>
@@ -284,6 +289,9 @@ const immagine = (file: string, w: number) => url(`/immagini/prova/tamburello-${
     height: auto;
     background: #fff;
     box-shadow: 0 2px 8px rgb(43 38 33 / 0.14);
+  }
+  .spunti {
+    margin-top: 3rem;
   }
   .esempi figcaption {
     margin-top: 1rem;
