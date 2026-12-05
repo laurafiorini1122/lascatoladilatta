@@ -77,6 +77,7 @@
 - **Collegamenti**: nelle pagine dei volumi "spunti da stampare" porta alla sezione del gruppo che contiene il quaderno (oggi `/spunti-per-disegnare/#giochi`; un quaderno senza gruppo porta all'inizio della pagina). Dalla pagina "Prova una pagina" il collegamento resta all'inizio della pagina degli spunti.
 - **Più avanti**: oltre una ventina di spunti la pagina diventerà un indice con una sottopagina per gruppo (per esempio `/spunti-per-disegnare/giochi/`); gli indirizzi con # di oggi si potranno girare sulle sottopagine con poche righe di script nella pagina indice (la parte dopo # non arriva al server, quindi un reindirizzamento normale non basta).
 - Proposta di Claude: la riga con pagina e quaderni sta in cima alla scheda, sopra l'anteprima, in grassetto.
+- **Niente pagina separata per gruppo, per ora** (deciso da Laura): con un solo gruppo un indice aggiungerebbe solo un clic. Si riconsidera con tre o quattro gruppi o una ventina di spunti. La riga "Vai agli spunti per" resta anche con un solo gruppo.
 
 ## Testi da rivedere (proposte di Claude)
 
