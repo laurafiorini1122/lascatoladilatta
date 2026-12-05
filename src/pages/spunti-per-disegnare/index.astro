@@ -13,6 +13,14 @@ import { existsSync } from 'node:fs';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../sito';
+// i file letti direttamente, solo per conoscere l'ordine delle voci:
+// getCollection non lo conserva
+import fileGruppi from '../../content/spunti/gruppi.json';
+import fileSpunti from '../../content/spunti/spunti.json';
+
+const ordine = (voci: { id: string }[]) => (id: string) => voci.findIndex((v) => v.id === id);
+const posizioneGruppo = ordine(fileGruppi);
+const posizioneSpunto = ordine(fileSpunti);
 
 // "A", "A e B", "A, B e C"
 const elenca = (voci: string[]) =>
@@ -30,19 +38,22 @@ for (const s of tuttiGliSpunti) {
 }
 
 const gruppi = (await getCollection('gruppi'))
+  .sort((a, b) => posizioneGruppo(a.id) - posizioneGruppo(b.id))
   .map((g) => ({
     ...g,
     // in ordine di pagina; a parità di pagina, nell'ordine del file
     spunti: tuttiGliSpunti
       .filter((s) => s.data.gruppo.id === g.id)
-      .sort((a, b) => a.data.pagina - b.data.pagina),
+      .sort(
+        (a, b) => a.data.pagina - b.data.pagina || posizioneSpunto(a.id) - posizioneSpunto(b.id),
+      ),
   }))
   .filter((g) => g.spunti.length > 0);
 ---
 
 <Base
   titolo="Spunti per disegnare"
-  descrizione="Disegni da stampare e completare per le pagine da disegnare dei quaderni: la pista delle biglie, la barchetta di carta, il muretto, la bicicletta."
+  descrizione="Disegni da stampare e completare per le pagine da disegnare dei quaderni: la pista delle biglie, la barchetta di carta, l'aeroplanino, il muretto, la bicicletta."
   percorso="/spunti-per-disegnare/"
 >
   <div class="contenitore">
@@ -59,8 +70,8 @@ const gruppi = (await getCollection('gruppi'))
       <p>
         Stampa su un foglio A4 a grandezza reale: nella finestra di stampa scegli «Dimensioni
         effettive» oppure «100%», non «Adatta alla pagina». Poi ritaglia lungo il riquadro: ha la
-        stessa misura di quello del quaderno, così puoi incollarlo sulla pagina. La barchetta invece
-        occupa tutto il foglio: è lo schema delle pieghe da seguire.
+        stessa misura di quello del quaderno, così puoi incollarlo sulla pagina. La barchetta e
+        l'aeroplanino invece occupano tutto il foglio: sono gli schemi delle pieghe da seguire.
       </p>
     </section>
 

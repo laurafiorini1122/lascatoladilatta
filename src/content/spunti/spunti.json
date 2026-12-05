@@ -22,6 +22,17 @@
     "anteprima": { "file": "/immagini/spunti/spunto-barchetta-pieghe.webp", "larghezza": 800, "altezza": 1132 }
   },
   {
+    "id": "aeroplanino",
+    "gruppo": "giochi",
+    "pagina": 27,
+    "quaderni": ["Calzoni corti", "Trecce e fiocchi"],
+    "titolo": "L'aeroplanino di carta",
+    "titoletto": "Rifalla",
+    "frase": "Lo schema delle pieghe, passo per passo, per rifare l'aeroplanino come allora.",
+    "pdf": "/spunti/spunto-aeroplanino-pieghe.pdf",
+    "anteprima": { "file": "/immagini/spunti/spunto-aeroplanino-pieghe.webp", "larghezza": 800, "altezza": 1132 }
+  },
+  {
     "id": "muretto-fionda",
     "gruppo": "giochi",
     "pagina": 39,
