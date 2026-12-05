@@ -1,0 +1,57 @@
+[
+  {
+    "id": "pista-biglie",
+    "gruppo": "giochi",
+    "pagina": 7,
+    "quaderni": ["Calzoni corti"],
+    "titolo": "La pista delle biglie",
+    "titoletto": "La pista",
+    "frase": "Traccia la pista dalla linea di partenza alle buche e metti una crocetta dove stavi tu.",
+    "pdf": "/spunti/spunto-pista-biglie.pdf",
+    "anteprima": { "file": "/immagini/spunti/spunto-pista-biglie.webp", "larghezza": 800, "altezza": 712 }
+  },
+  {
+    "id": "barchetta",
+    "gruppo": "giochi",
+    "pagina": 27,
+    "quaderni": ["Calzoni corti", "Trecce e fiocchi"],
+    "titolo": "La barchetta di carta",
+    "titoletto": "Rifalla",
+    "frase": "Lo schema delle pieghe, passo per passo, per rifare la barchetta come allora.",
+    "pdf": "/spunti/spunto-barchetta-pieghe.pdf",
+    "anteprima": { "file": "/immagini/spunti/spunto-barchetta-pieghe.webp", "larghezza": 800, "altezza": 1132 }
+  },
+  {
+    "id": "muretto-fionda",
+    "gruppo": "giochi",
+    "pagina": 39,
+    "quaderni": ["Calzoni corti"],
+    "titolo": "Il muretto della fionda",
+    "titoletto": "Il bersaglio",
+    "frase": "Disegna sul muretto i barattoli o quello che usavate al loro posto e segna quanti punti valeva ciascuno.",
+    "pdf": "/spunti/spunto-muretto-fionda.pdf",
+    "anteprima": { "file": "/immagini/spunti/spunto-muretto-fionda.webp", "larghezza": 800, "altezza": 712 }
+  },
+  {
+    "id": "manubrio-bicicletta",
+    "gruppo": "giochi",
+    "pagina": 59,
+    "quaderni": ["Calzoni corti", "Trecce e fiocchi"],
+    "titolo": "Il manubrio della bicicletta",
+    "titoletto": "Come l'avevi agghindata",
+    "frase": "Aggiungi alle manopole le frange colorate o quello che ci avevi messo tu.",
+    "pdf": "/spunti/spunto-manubrio-bicicletta.pdf",
+    "anteprima": { "file": "/immagini/spunti/spunto-manubrio-bicicletta.webp", "larghezza": 800, "altezza": 638 }
+  },
+  {
+    "id": "ruota-bicicletta",
+    "gruppo": "giochi",
+    "pagina": 59,
+    "quaderni": ["Calzoni corti", "Trecce e fiocchi"],
+    "titolo": "La ruota con la molletta",
+    "titoletto": "Come l'avevi agghindata",
+    "frase": "Disegna il cartoncino fermato dalla molletta contro i raggi, per fare il rumore del motorino.",
+    "pdf": "/spunti/spunto-ruota-bicicletta.pdf",
+    "anteprima": { "file": "/immagini/spunti/spunto-ruota-bicicletta.webp", "larghezza": 800, "altezza": 638 }
+  }
+]

@@ -69,6 +69,15 @@
 - **Descrizione per Google accorciata** (deciso da Laura): quella approvata era lunga 179 caratteri, oltre il limite di 155. Ora è la proposta di Claude "Disegni da stampare e completare per le pagine da disegnare dei quaderni: la pista delle biglie, la barchetta di carta, il muretto, la bicicletta." (139 caratteri).
 - **Pubblicazione** (chiesta da Laura): la pagina è online su https://lascatoladilatta.it/spunti-per-disegnare/.
 
+### 5 dicembre 2026
+
+- **Spunti per disegnare divisi per gruppi di quaderni** (deciso da Laura), perché la pagina regga gli spunti dei prossimi quaderni (La scuola, La casa e gli altri). Resta una pagina unica: sotto "Come si stampano" la riga "Vai agli spunti per:" con un collegamento per gruppo (separati da " · ", in un elemento nav "Gruppi di quaderni"), poi una sezione per gruppo con il tema come titolo ("I giochi", indirizzo `#giochi`) e sotto, più piccoli, i titoli dei quaderni. Le schede sono in ordine di pagina e cominciano con la riga "Pag. 27 · Calzoni corti e Trecce e fiocchi"; il titoletto della pagina del quaderno non compare più. Al massimo due schede per riga sul computer, una sotto l'altra sul telefono. Testi delle schede, PDF e anteprime non sono cambiati.
+- **File di dati**: gli spunti stanno in `src/content/spunti/spunti.json` (una voce per spunto: id, gruppo, pagina, quaderni, titolo, titoletto, frase, PDF, anteprima) e i gruppi, nel loro ordine, in `src/content/spunti/gruppi.json` (id, titolo, quaderni). Per aggiungere uno spunto basta aggiungere una voce; un gruppo compare solo se ha almeno uno spunto. Se manca un campo, il gruppo non esiste o il PDF o l'anteprima non sono in `public/`, la costruzione del sito si ferma e dice che cosa manca.
+- **Id fissi delle schede**, per i collegamenti dai post, da non cambiare più: `pista-biglie`, `barchetta`, `muretto-fionda`, `manubrio-bicicletta`, `ruota-bicicletta` (per esempio https://lascatoladilatta.it/spunti-per-disegnare/#barchetta). Sezioni e schede hanno uno spazio sopra (scroll-margin-top), così il titolo non finisce attaccato al bordo.
+- **Collegamenti**: nelle pagine dei volumi "spunti da stampare" porta alla sezione del gruppo che contiene il quaderno (oggi `/spunti-per-disegnare/#giochi`; un quaderno senza gruppo porta all'inizio della pagina). Dalla pagina "Prova una pagina" il collegamento resta all'inizio della pagina degli spunti.
+- **Più avanti**: oltre una ventina di spunti la pagina diventerà un indice con una sottopagina per gruppo (per esempio `/spunti-per-disegnare/giochi/`); gli indirizzi con # di oggi si potranno girare sulle sottopagine con poche righe di script nella pagina indice (la parte dopo # non arriva al server, quindi un reindirizzamento normale non basta).
+- Proposta di Claude: la riga con pagina e quaderni sta in cima alla scheda, sopra l'anteprima, in grassetto.
+
 ## Testi da rivedere (proposte di Claude)
 
 - Testi della home, della pagina I quaderni, della pagina Esempi colorati e una pagina da provare, di Contatti, delle Note legali e della pagina non trovata.

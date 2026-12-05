@@ -1,6 +1,7 @@
 ---
 // Pagina di un volume: viene creata da sola per ogni file in src/content/volumi/.
 import type { GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { volumiInOrdine } from '../../volumi';
 import { SOTTOTITOLO, url } from '../../sito';
@@ -14,6 +15,10 @@ const { volume } = Astro.props;
 const { id, data } = volume;
 const cartella = url(`/immagini/volumi/${id}`);
 const [primoParagrafo, ...altriParagrafi] = data.retro;
+// il collegamento agli spunti porta alla sezione del gruppo che contiene questo
+// quaderno; se non c'è ancora un gruppo, all'inizio della pagina
+const gruppo = (await getCollection('gruppi')).find((g) => g.data.quaderni.includes(data.titolo));
+const spunti = url(gruppo ? `/spunti-per-disegnare/#${gruppo.id}` : '/spunti-per-disegnare/');
 ---
 
 <Base
@@ -94,7 +99,7 @@ const [primoParagrafo, ...altriParagrafi] = data.retro;
         </p>
         <p>
           Per alcune pagine da disegnare trovi degli{" "}
-          <a href={url('/spunti-per-disegnare/')}>spunti da stampare</a>.
+          <a href={spunti}>spunti da stampare</a>.
         </p>
       </section>
     </div>

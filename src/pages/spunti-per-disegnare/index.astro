@@ -1,53 +1,43 @@
 ---
 // Spunti per disegnare: fogli A4 da stampare e completare per alcune pagine
 // da disegnare dei quaderni. Testi approvati da Laura il 1° dicembre 2026.
+// La pagina si costruisce dai dati in src/content/spunti/: gruppi.json (i
+// gruppi di quaderni, nel loro ordine) e spunti.json (una voce per spunto).
+// Un gruppo compare solo se ha almeno uno spunto. L'id di ogni spunto è
+// l'indirizzo diretto della scheda (/spunti-per-disegnare/#barchetta) e non
+// va cambiato: serve ai collegamenti dai post.
 // I PDF stanno in public/spunti/, le anteprime in public/immagini/spunti/:
 // i nomi non hanno il numero di versione, così il link resta lo stesso
 // quando un disegno cambia.
+import { existsSync } from 'node:fs';
+import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { url } from '../../sito';
 
-// In ordine di pagina del quaderno. Le anteprime sono larghe 800 px.
-const spunti = [
-  {
-    file: 'pista-biglie',
-    altezza: 712,
-    titolo: 'La pista delle biglie',
-    dove: 'Calzoni corti, pag. 7, La pista',
-    frase:
-      'Traccia la pista dalla linea di partenza alle buche e metti una crocetta dove stavi tu.',
-  },
-  {
-    file: 'barchetta-pieghe',
-    altezza: 1132,
-    titolo: 'La barchetta di carta',
-    dove: 'Calzoni corti e Trecce e fiocchi, pag. 27, Rifalla',
-    frase: 'Lo schema delle pieghe, passo per passo, per rifare la barchetta come allora.',
-  },
-  {
-    file: 'muretto-fionda',
-    altezza: 712,
-    titolo: 'Il muretto della fionda',
-    dove: 'Calzoni corti, pag. 39, Il bersaglio',
-    frase:
-      'Disegna sul muretto i barattoli o quello che usavate al loro posto e segna quanti punti valeva ciascuno.',
-  },
-  {
-    file: 'manubrio-bicicletta',
-    altezza: 638,
-    titolo: 'Il manubrio della bicicletta',
-    dove: "Calzoni corti e Trecce e fiocchi, pag. 59, Come l'avevi agghindata",
-    frase: 'Aggiungi alle manopole le frange colorate o quello che ci avevi messo tu.',
-  },
-  {
-    file: 'ruota-bicicletta',
-    altezza: 638,
-    titolo: 'La ruota con la molletta',
-    dove: "Calzoni corti e Trecce e fiocchi, pag. 59, Come l'avevi agghindata",
-    frase:
-      'Disegna il cartoncino fermato dalla molletta contro i raggi, per fare il rumore del motorino.',
-  },
-];
+// "A", "A e B", "A, B e C"
+const elenca = (voci: string[]) =>
+  voci.length < 2 ? voci.join('') : `${voci.slice(0, -1).join(', ')} e ${voci.at(-1)}`;
+
+const tuttiGliSpunti = await getCollection('spunti');
+
+// se un PDF o un'anteprima manca, la costruzione si ferma e dice quale
+for (const s of tuttiGliSpunti) {
+  for (const percorso of [s.data.pdf, s.data.anteprima.file]) {
+    if (!existsSync(`public${percorso}`)) {
+      throw new Error(`Spunto "${s.id}": manca il file public${percorso}`);
+    }
+  }
+}
+
+const gruppi = (await getCollection('gruppi'))
+  .map((g) => ({
+    ...g,
+    // in ordine di pagina; a parità di pagina, nell'ordine del file
+    spunti: tuttiGliSpunti
+      .filter((s) => s.data.gruppo.id === g.id)
+      .sort((a, b) => a.data.pagina - b.data.pagina),
+  }))
+  .filter((g) => g.spunti.length > 0);
 ---
 
 <Base
@@ -74,33 +64,55 @@ const spunti = [
       </p>
     </section>
 
-    <ul class="schede">
-      {
-        spunti.map((s) => (
-          <li class="scheda">
-            <div class="anteprima">
-              <img
-                src={url(`/immagini/spunti/spunto-${s.file}.webp`)}
-                alt={`Anteprima: ${s.titolo}`}
-                width="800"
-                height={s.altezza}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-            <h2 id={s.file}>{s.titolo}</h2>
-            <p class="dove">{s.dove}</p>
-            <p>{s.frase}</p>
-            <p class="scarica">
-              <a class="pulsante" href={url(`/spunti/spunto-${s.file}.pdf`)} download>
-                Scarica il PDF <span class="intero">(1 foglio A4)</span>
-                <span class="solo-lettori">: {s.titolo}</span>
-              </a>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
+    <nav class="gruppi" aria-label="Gruppi di quaderni">
+      <p>
+        Vai agli spunti per:{' '}
+        {
+          gruppi.map((g, i) => (
+            <>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <a href={`#${g.id}`}>{g.data.titolo}</a>
+            </>
+          ))
+        }
+      </p>
+    </nav>
+
+    {
+      gruppi.map((g) => (
+        <section class="gruppo" id={g.id} aria-labelledby={`titolo-${g.id}`}>
+          <h2 id={`titolo-${g.id}`}>{g.data.titolo}</h2>
+          <p class="quaderni-gruppo">{elenca(g.data.quaderni)}</p>
+          <ul class="schede">
+            {g.spunti.map((s) => (
+              <li class="scheda" id={s.id}>
+                <p class="dove">
+                  Pag. {s.data.pagina} · {elenca(s.data.quaderni)}
+                </p>
+                <div class="anteprima">
+                  <img
+                    src={url(s.data.anteprima.file)}
+                    alt={`Anteprima: ${s.data.titolo}`}
+                    width={s.data.anteprima.larghezza}
+                    height={s.data.anteprima.altezza}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <h3>{s.data.titolo}</h3>
+                <p>{s.data.frase}</p>
+                <p class="scarica">
+                  <a class="pulsante" href={url(s.data.pdf)} download>
+                    Scarica il PDF <span class="intero">(1 foglio A4)</span>
+                    <span class="solo-lettori">: {s.data.titolo}</span>
+                  </a>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
 
     <p class="chiusura">Altri spunti arriveranno con i prossimi quaderni.</p>
   </div>
@@ -109,6 +121,7 @@ const spunti = [
 <style>
   .apertura,
   .stampa,
+  .gruppi,
   .chiusura {
     max-width: 38rem;
     margin-inline: auto;
@@ -132,13 +145,51 @@ const spunti = [
   .stampa p {
     margin: 0;
   }
+  /* la riga "Vai agli spunti per": collegamenti alti almeno 48 px */
+  .gruppi {
+    margin-top: 1.5rem;
+  }
+  .gruppi p {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+  .gruppi a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 0.25rem;
+    font-weight: 700;
+  }
+  /* con un indirizzo come #barchetta il titolo resta ben visibile */
+  .gruppo,
+  .scheda {
+    scroll-margin-top: 1.5rem;
+  }
+  .gruppo {
+    margin-top: 3.5rem;
+  }
+  .gruppo h2 {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 2px solid var(--rosso);
+  }
+  .quaderni-gruppo {
+    margin: 0.3rem 0 0;
+    font-size: 1.05rem;
+  }
+  /* una lista, non una griglia fitta: al massimo due schede per riga */
   .schede {
     list-style: none;
     padding: 0;
-    margin: 3rem 0 0;
+    margin: 2rem 0 0;
     display: grid;
     gap: 2rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 44rem) {
+    .schede {
+      grid-template-columns: repeat(2, 1fr);
+    }
   }
   .scheda {
     display: flex;
@@ -147,6 +198,12 @@ const spunti = [
     border: 1px solid #d8ccb2;
     border-radius: 6px;
     padding: 1.25rem;
+  }
+  /* la pagina e i quaderni, prima riga della scheda */
+  .dove {
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+    font-size: 1.1rem;
   }
   /* le anteprime hanno altezze diverse: stanno tutte nello stesso spazio */
   .anteprima {
@@ -160,13 +217,9 @@ const spunti = [
     aspect-ratio: 4 / 3;
     object-fit: contain;
   }
-  .scheda h2 {
+  .scheda h3 {
     margin: 0 0 0.4rem;
     font-size: 1.4rem;
-  }
-  .dove {
-    font-style: italic;
-    margin-bottom: 0.75rem;
   }
   /* il pulsante sta in fondo alla scheda, alla stessa altezza in tutte */
   .scarica {
